@@ -5,27 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Súper Lista</title>
 
-  <!-- PWA: meta obligatorios -->
+  <!-- PWA META -->
   <meta name="theme-color" content="#1f2937">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-  <!-- Íconos PWA -->
-<link rel="icon" href="./icons/icon-192.png">
-<link rel="shortcut icon" href="./icons/icon-192.png">
+  <!-- ICONOS CORRECTOS PARA GITHUB PAGES -->
+  <link rel="icon" href="/superlistadecompras/icons/icon-192.png">
+  <link rel="shortcut icon" href="/superlistadecompras/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/superlistadecompras/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="/superlistadecompras/icons/icon-512.png">
 
-<link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png">
-<link rel="apple-touch-icon" sizes="512x512" href="./icons/icon-512.png">
+  <!-- MANIFEST CORRECTO -->
+  <link rel="manifest" href="/superlistadecompras/manifest.json">
 
-
-  <!-- Manifest -->
-  <link rel="manifest" href="./manifest.json">
-
-
-  <!-- Tailwind -->
+  <!-- TAILWIND -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Fuente Inter -->
+  <!-- FUENTE -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 
   <style>
@@ -39,9 +36,7 @@
       background-color: var(--bg-dark);
       color: #f3f4f6;
     }
-    .container {
-      max-width: 800px;
-    }
+    .container { max-width: 800px; }
     .item-completed {
       opacity: 0.6;
       transform: translateY(2px) scale(0.98);
@@ -49,13 +44,7 @@
       transition: all 0.3s ease-in-out;
       background-color: #2b3748;
     }
-    .list-item {
-      transition: all 0.3s ease-in-out;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .animate-spin-slow {
-      animation: spin 3s linear infinite;
-    }
+    .list-item { transition: all 0.3s ease-in-out; }
   </style>
 </head>
 
@@ -88,10 +77,11 @@
       </button>
     </div>
 
-    <!-- Contenedor de Listas -->
+    <!-- CONTENEDOR DE LISTAS -->
     <div id="lists-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
-    <!-- Modal Crear/Editar Lista -->
+    <!-- MODALES -->
+    <!-- Crear/Editar Lista -->
     <div id="list-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 backdrop-blur-sm hidden z-50 p-4"
         onclick="closeListModal(event)">
       <div class="bg-gray-800 rounded-xl shadow-2xl p-6 w-full max-w-md mx-auto mt-20"
@@ -136,8 +126,9 @@
           <button onclick="closeItemsModal()" class="text-gray-400 hover:text-white">✕</button>
         </div>
 
-        <!-- Formulario de Ítems -->
+        <!-- Formulario ítems -->
         <form id="item-form" class="flex flex-col gap-3 mb-6 p-3 bg-gray-700 rounded-xl">
+
           <input id="item-product" type="text" placeholder="Producto" required
                 class="w-full p-2 bg-gray-900 border border-gray-600 rounded-lg text-white">
 
@@ -191,26 +182,21 @@
 
       </div>
     </div>
+
   </div>
 
-  <!-- Modal Pendientes -->
+  <!-- MODAL PENDIENTES -->
   <div id="modal-pendientes"
       class="fixed inset-0 hidden bg-gray-900 bg-opacity-80 backdrop-blur-sm z-50 p-4 overflow-y-auto"
       onclick="closeModalPendientes(event)">
-
     <div class="bg-gray-800 rounded-xl shadow-2xl p-6 w-full max-w-md mx-auto mt-20"
         onclick="event.stopPropagation()">
 
       <h2 class="text-2xl font-bold text-yellow-400 mb-3">Productos sin stock</h2>
 
-      <p class="text-gray-300 mb-4">
-        ¿Querés guardar los productos sin stock en una lista de pendientes?
-      </p>
-
-      <label class="block text-sm text-gray-300 mb-1">Observaciones (opcional)</label>
       <textarea id="pendientes-observaciones" rows="3"
                 class="w-full p-2 bg-gray-900 border border-gray-600 rounded-lg text-white mb-4"
-                placeholder="Ej: Comprar en otro almacén, revisar precios, etc."></textarea>
+                placeholder="Observaciones (opcional)"></textarea>
 
       <div class="flex flex-col gap-3">
         <button id="btn-crear-lista-pendientes"
@@ -223,6 +209,7 @@
           No, descartar pendientes
         </button>
       </div>
+
     </div>
   </div>
 
@@ -230,7 +217,6 @@
   <div id="modal-historial"
       class="fixed inset-0 hidden bg-gray-900 bg-opacity-80 backdrop-blur-sm z-50 p-4 overflow-y-auto"
       onclick="closeHistoryModal(event)">
-
     <div class="bg-gray-800 rounded-xl shadow-2xl p-6 w-full max-w-lg mx-auto mt-10"
         onclick="event.stopPropagation()">
 
@@ -247,6 +233,7 @@
               class="w-full mt-3 py-3 bg-gray-700 hover:bg-gray-600 text-white font-semibold rounded-lg">
         Cerrar
       </button>
+
     </div>
   </div>
 
@@ -254,19 +241,17 @@
   <div id="message-box"
       class="fixed bottom-4 right-4 p-4 rounded-xl text-white transition-opacity duration-300 opacity-0"></div>
 
-  <!-- Service Worker REGISTRO -->
+  <!-- SERVICE WORKER (CORRECTO PARA GITHUB PAGES) -->
   <script>
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./service-worker.js")
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/superlistadecompras/service-worker.js")
+        .then(() => console.log("SW registrado"))
+        .catch(err => console.log("Error SW:", err));
+    }
+  </script>
 
-    .then(() => console.log("Service Worker OK"))
-    .catch(err => console.log("Error:", err));
-}
-</script>
-
-
-  <!-- Lógica Principal -->
-  <script src="./app.js"></script>
+  <!-- LÓGICA PRINCIPAL -->
+  <script src="/superlistadecompras/app.js"></script>
 
 </body>
 </html>
