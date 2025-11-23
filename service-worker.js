@@ -1,16 +1,16 @@
-const CACHE_NAME = "superlista-cache-v3";
+const CACHE_NAME = "superlista-cache-v4";
 
 const FILES_TO_CACHE = [
-  "/superlistadecompras/",
-  "/superlistadecompras/index.html",
-  "/superlistadecompras/manifest.json",
-  "/superlistadecompras/app.js",
-  "/superlistadecompras/icons/icon-192.png",
-  "/superlistadecompras/icons/icon-512.png",
-  "/superlistadecompras/icons/icon-1024.png"
+  "./",
+  "./index.html",
+  "./manifest.json",
+  "./app.js",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./icons/icon-1024.png"
 ];
 
-// INSTALAR
+// INSTALACIÓN
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(FILES_TO_CACHE))
@@ -18,7 +18,7 @@ self.addEventListener("install", (event) => {
   self.skipWaiting();
 });
 
-// ACTIVAR
+// ACTIVACIÓN
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
@@ -34,8 +34,7 @@ self.addEventListener("activate", (event) => {
 
 // FETCH
 self.addEventListener("fetch", (event) => {
-
-  // Ignorar chrome-extension, plugins, o externos
+  // Ignorar extensiones del navegador y externas
   if (!event.request.url.startsWith(self.location.origin)) {
     return;
   }
@@ -45,9 +44,8 @@ self.addEventListener("fetch", (event) => {
       return (
         cached ||
         fetch(event.request).catch(() => {
-          // Si falla la red y es navegación → devolver index
           if (event.request.mode === "navigate") {
-            return caches.match("/superlistadecompras/index.html");
+            return caches.match("./index.html");
           }
         })
       );
