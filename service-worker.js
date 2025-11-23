@@ -10,7 +10,7 @@ const FILES_TO_CACHE = [
   "./icons/icon-1024.png"
 ];
 
-// INSTALACIÓN
+// INSTALAR
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(FILES_TO_CACHE))
@@ -18,14 +18,12 @@ self.addEventListener("install", (event) => {
   self.skipWaiting();
 });
 
-// ACTIVACIÓN
+// ACTIVAR
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
-        keys
-          .filter((key) => key !== CACHE_NAME)
-          .map((key) => caches.delete(key))
+        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
       )
     )
   );
@@ -34,13 +32,10 @@ self.addEventListener("activate", (event) => {
 
 // FETCH
 self.addEventListener("fetch", (event) => {
-  // Ignorar extensiones del navegador y externas
-  if (!event.request.url.startsWith(self.location.origin)) {
-    return;
-  }
+  if (!event.request.url.startsWith(self.location.origin)) return;
 
   event.respondWith(
-    caches.match(event.request, { ignoreSearch: true }).then((cached) => {
+    caches.match(event.request).then((cached) => {
       return (
         cached ||
         fetch(event.request).catch(() => {

@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
   <!-- Íconos PWA -->
-  <link rel="icon" href="./icons/icon-192.png">
+<link rel="icon" href="./icons/icon-192.png">
 <link rel="shortcut icon" href="./icons/icon-192.png">
 
 <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png">
@@ -19,7 +19,8 @@
 
 
   <!-- Manifest -->
-  <link rel="manifest" href="/superlistadecompras/manifest.json">
+  <link rel="manifest" href="./manifest.json">
+
 
   <!-- Tailwind -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -256,7 +257,8 @@
   <!-- Service Worker REGISTRO -->
   <script>
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("service-worker.js")
+  navigator.serviceWorker.register("./service-worker.js")
+
     .then(() => console.log("Service Worker OK"))
     .catch(err => console.log("Error:", err));
 }
@@ -264,6 +266,7 @@ if ("serviceWorker" in navigator) {
 
 
   <!-- Lógica Principal -->
-  <script src="/superlistadecompras/app.js"></script>
+  <script src="./app.js"></script>
+
 </body>
 </html>
